@@ -1,10 +1,12 @@
-// Visual layer for the Hotline look: lights "ON AIR", highlights the playing
-// button and runs its line in the ticker. Only listens to the sounds that
-// script.js plays; it does not change what the buttons do.
+// Visual layer for the board: lights the sign ("ON AIR" / "PROST!"), highlights
+// the playing button and runs its line in the ticker. Only listens to the sounds
+// that script.js plays; it does not change what the buttons do. Texts are read
+// when a sound starts, so they follow the edition chosen in edition.js.
 {
     const air = document.body;
-    const ticker = document.querySelector('.ticker span');
-    const idle = ticker.textContent;
+    const bar = document.querySelector('.ticker');
+    const ticker = bar.querySelector('span');
+    const idle = () => bar.dataset.idle || ticker.textContent;
     let playing = 0;
 
     const run = (text) => {
@@ -18,13 +20,14 @@
     document.querySelectorAll('.nipple').forEach((button, index) => {
         const sound = typeof sounds !== 'undefined' && sounds[index];
         if (!sound) return;
-        const line = button.parentElement.querySelector('p').textContent.trim();
+        const caption = button.parentElement.querySelector('p');
 
         sound.addEventListener('playing', () => {
             if (button.classList.contains('on')) return;
             button.classList.add('on');
             playing++;
             air.classList.add('live');
+            const line = caption.textContent.trim();
             run(`+++ ${line} +++ ${line} +++`);
         });
 
@@ -34,7 +37,7 @@
             playing = Math.max(0, playing - 1);
             if (!playing) {
                 air.classList.remove('live');
-                run(idle);
+                run(idle());
             }
         };
         sound.addEventListener('ended', stop);

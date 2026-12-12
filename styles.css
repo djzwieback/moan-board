@@ -226,3 +226,212 @@ body.live .air {
         transition: none;
     }
 }
+
+/* ------------------------------------------------------------------
+   Editions: html[data-theme] is "ischgl" (default) or "hotline".
+   Everything above is the hotline look; Ischgl overrides it below.
+   ------------------------------------------------------------------ */
+
+html[data-theme="ischgl"] .only-hotline,
+html:not([data-theme="ischgl"]) .only-ischgl {
+    display: none;
+}
+
+.edition-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 60;
+    padding: 8px 14px 6px;
+    border: 2px solid var(--cyan);
+    border-radius: 999px;
+    background: #0b0614cc;
+    color: var(--cyan);
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 0 14px #36e7ff55;
+    transition: transform .12s, filter .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.edition-toggle:hover {
+    filter: brightness(1.2);
+}
+
+.edition-toggle:active {
+    transform: translateY(2px);
+}
+
+.edition-toggle:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+/* ---------- Sonderedition Ischgl: Hüttengaudi ---------- */
+
+html[data-theme="ischgl"] {
+    --wood: #2a1810;
+    --wood-dark: #160c07;
+    --red: #d3172e;
+    --red-deep: #8e0c1d;
+    --red-floor: #4d0610;
+    --snow: #fbf8f2;
+    --beer: #f4b623;
+    --beer-deep: #b8720a;
+    --chalk: #f3ead9;
+    --text: var(--chalk);
+}
+
+html[data-theme="ischgl"] body {
+    font-family: "Caveat", "Comic Sans MS", cursive;
+    background:
+        radial-gradient(ellipse at 50% -5%, #ffb54a40 0%, transparent 55%),
+        repeating-linear-gradient(180deg, #0000 0 118px, #00000059 118px 122px),
+        repeating-linear-gradient(90deg, #ffffff05 0 3px, #0000 3px 17px),
+        linear-gradient(180deg, #3d2316 0%, var(--wood) 45%, var(--wood-dark) 100%);
+    background-attachment: fixed;
+}
+
+/* Snowfall instead of scanlines */
+html[data-theme="ischgl"] body::before {
+    background:
+        radial-gradient(circle, #fffd 0 1.6px, #0000 2.2px) 0 0 / 120px 140px,
+        radial-gradient(circle, #fff9 0 1.2px, #0000 1.8px) 40px 70px / 90px 110px,
+        radial-gradient(circle, #fff6 0 2.4px, #0000 3px) 70px 20px / 200px 230px;
+    animation: snow 14s linear infinite;
+    opacity: .7;
+}
+
+@keyframes snow {
+    to {
+        background-position: 30px 140px, 0 180px, 110px 250px;
+    }
+}
+
+html[data-theme="ischgl"] ::selection {
+    background: var(--red);
+}
+
+html[data-theme="ischgl"] .studio {
+    padding-top: clamp(48px, 7vw, 64px);
+}
+
+html[data-theme="ischgl"] .logo {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: clamp(40px, 9vw, 92px);
+    color: var(--snow);
+    letter-spacing: .02em;
+    text-shadow: 0 3px 0 var(--red-deep), 0 6px 0 #3a0a0f, 0 10px 24px #000a, 0 0 40px #ffb54a44;
+}
+
+/* Rot-weiß-rot banner */
+html[data-theme="ischgl"] .edition {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: clamp(16px, 2.6vw, 22px);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    padding: 10px 22px 8px;
+    margin-top: -4px;
+    background: linear-gradient(180deg, var(--red) 0 22%, var(--snow) 22% 78%, var(--red) 78%);
+    transform: rotate(-2deg);
+    box-shadow: 0 6px 18px #0008;
+    width: max-content;
+    max-width: 92%;
+}
+
+html[data-theme="ischgl"] .air {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 22px;
+    padding: 8px 16px 6px;
+    border: 2px solid #6b4a2e;
+    border-radius: 6px;
+    color: #9c7b5c;
+    background: #1d110a;
+}
+
+html[data-theme="ischgl"] body.live .air {
+    color: #3a1f00;
+    background: var(--beer);
+    border-color: var(--snow);
+    box-shadow: 0 0 24px var(--beer), 0 0 60px #f4b62355;
+}
+
+html[data-theme="ischgl"] .call {
+    font-size: 30px;
+    color: var(--beer);
+    animation-duration: 1.4s;
+}
+
+html[data-theme="ischgl"] .button-image {
+    filter: drop-shadow(0 0 12px #ffb54a44) drop-shadow(0 4px 4px #0006);
+}
+
+/* Red Gaudi buttons with a snow cap; they fill up like a beer while playing */
+html[data-theme="ischgl"] .nipple {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-weight: 400;
+    text-shadow: 0 2px 0 #0007;
+    background-image: radial-gradient(circle at 35% 28%, #fff 0 8%, #ff6b78 22%, var(--red) 45%, var(--red-deep) 100%);
+    box-shadow: 0 7px 0 var(--red-floor), 0 12px 26px #0009, inset 0 -6px 12px #0005, inset 0 0 0 4px #fbf8f233;
+}
+
+html[data-theme="ischgl"] .nipple:hover {
+    box-shadow: 0 7px 0 var(--red-floor), 0 12px 34px #ff6b7866, inset 0 -6px 12px #0005, inset 0 0 0 4px #fbf8f255;
+}
+
+html[data-theme="ischgl"] .nipple:active {
+    box-shadow: 0 1px 0 var(--red-floor), 0 4px 12px #0008, inset 0 -6px 12px #0005;
+}
+
+html[data-theme="ischgl"] .nipple:focus-visible {
+    outline-color: var(--snow);
+}
+
+html[data-theme="ischgl"] .nipple.on {
+    color: #3a1f00;
+    text-shadow: 0 1px 0 #fff8;
+    background-image:
+        radial-gradient(ellipse 60% 26% at 50% 14%, #fffaf0 0 70%, #0000 72%),
+        linear-gradient(180deg, #fff4d6 0 22%, #ffd35c 26%, var(--beer) 55%, var(--beer-deep) 100%);
+    box-shadow: 0 1px 0 #5a3500, 0 0 44px #f4b623cc, inset 0 -6px 12px #0003;
+}
+
+html[data-theme="ischgl"] .button-container p {
+    font-size: 23px;
+    line-height: 1.05;
+    color: var(--chalk);
+    text-shadow: 0 1px 0 #0008;
+}
+
+html[data-theme="ischgl"] .button-container:has(.nipple.on) p {
+    color: var(--beer);
+}
+
+html[data-theme="ischgl"] .ticker {
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 24px;
+    color: var(--snow);
+    background: var(--red);
+    border-top: 4px solid var(--snow);
+    box-shadow: 0 -8px 30px #0009, inset 0 -4px 0 var(--red-deep);
+    padding-top: 12px;
+}
+
+html[data-theme="ischgl"] .edition-toggle {
+    border-color: var(--snow);
+    background: var(--red);
+    color: var(--snow);
+    font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 15px;
+    padding: 9px 14px 8px;
+    box-shadow: 0 4px 0 var(--red-floor), 0 8px 18px #0008;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme="ischgl"] body::before {
+        animation: none;
+    }
+}

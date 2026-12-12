@@ -10,138 +10,153 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&family=VT323&family=Chakra+Petch:wght@700&family=Alfa+Slab+One&family=Caveat:wght@600&display=swap" rel="stylesheet">
     <meta name="theme-color" content="#0b0614">
+    <script>
+        // Pick the edition before the first paint: Ischgl unless the visitor chose the hotline.
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem('edition') === 'hotline' ? 'hotline' : 'ischgl';
+        } catch (e) {
+            document.documentElement.dataset.theme = 'ischgl';
+        }
+    </script>
     <link rel="stylesheet" href="styles.css">
     <title>Nipple Board</title>
 </head>
 <body>
 <header class="studio">
     <h1 class="logo">Nipple Board</h1>
-    <span class="air">ON AIR</span>
-    <span class="call">CALL NOW!</span>
+    <span class="edition only-ischgl">Sonderedition Ischgl</span>
+    <span class="air"><span class="only-hotline">ON AIR</span><span class="only-ischgl">PROST!</span></span>
+    <span class="call"><span class="only-hotline">CALL NOW!</span><span class="only-ischgl">Après-Ski ab 15 Uhr!</span></span>
 </header>
+<button class="edition-toggle" type="button" aria-label="Edition wechseln">
+    <span class="only-ischgl">📞 Zur Hotline</span><span class="only-hotline">🎿 Ab nach Ischgl</span>
+</button>
 <div id="main-content">
     <div class="board">
         <div class="button-container">
             <img src="images/image1.png" alt="" class="button-image">
             <button class="nipple" data-value="1">1</button>
-            <p>Mmm... oh yes... that feels so good...</p>
+            <p data-ischgl="Mmm... da Jagatee wärmt so schee...">Mmm... oh yes... that feels so good...</p>
         </div>
         <div class="button-container">
             <img src="images/image2.png" alt="" class="button-image">
             <button class="nipple" data-value="2">2</button>
-            <p>Ugh... not again... why does this keep happening?</p>
+            <p data-ischgl="Na geh... scho wieder a Runde Willi?">Ugh... not again... why does this keep happening?</p>
         </div>
         <div class="button-container">
             <img src="images/image3.png" alt="" class="button-image">
             <button class="nipple" data-value="3">3</button>
-            <p>Ahhh... it hurts... please, make it stop...</p>
+            <p data-ischgl="Aua... die Skischuh drucken so...">Ahhh... it hurts... please, make it stop...</p>
         </div>
         <div class="button-container">
             <img src="images/image4.png" alt="" class="button-image">
             <button class="nipple" data-value="4">4</button>
-            <p>Whoa... wait, what just happened? I’m shocked!</p>
+            <p data-ischgl="Hoppla... wer hat mi vom Tisch gschubst?">Whoa... wait, what just happened? I’m shocked!</p>
         </div>
         <div class="button-container">
             <img src="images/image5.png" alt="" class="button-image">
             <button class="nipple" data-value="5">5</button>
-            <p>“Ahhhh... finally... I can breathe again!</p>
+            <p data-ischgl="Ahhh... endlich raus aus da Gondel!">“Ahhhh... finally... I can breathe again!</p>
         </div>
         <div class="button-container">
             <img src="images/image6.png" alt="" class="button-image">
             <button class="nipple" data-value="6">6</button>
-            <p>Sigh... it’s just so hard to keep going like this...</p>
+            <p data-ischgl="Seufz... no a Abfahrt pack i nimma...">Sigh... it’s just so hard to keep going like this...</p>
         </div>
         <div class="button-container">
             <img src="images/image7.png" alt="" class="button-image">
             <button class="nipple" data-value="7">7</button>
-            <p>Grrr... why can’t things ever go my way?</p>
+            <p data-ischgl="Grrr... Hütt'n voll, ka Platz am Tisch!">Grrr... why can’t things ever go my way?</p>
         </div>
         <div class="button-container">
             <img src="images/image8.png" alt="" class="button-image">
             <button class="nipple" data-value="8">8</button>
-            <p>Mmm... I wish I could hold you right now...</p>
+            <p data-ischgl="Mmm... kumm her, mia schunkeln...">Mmm... I wish I could hold you right now...</p>
         </div>
         <div class="button-container">
             <img src="images/image9.png" alt="" class="button-image">
             <button class="nipple" data-value="9">9</button>
-            <p>Ughhh... I’m so tired... I can’t go on...</p>
+            <p data-ischgl="Uffff... Talabfahrt im Stockdunkeln...">Ughhh... I’m so tired... I can’t go on...</p>
         </div>
         <div class="button-container">
             <img src="images/image10.png" alt="" class="button-image">
             <button class="nipple" data-value="10">10</button>
-            <p>Feeling a bit overwhelmed... I need a break...</p>
+            <p data-ischgl="Zu viel Schlager... i brauch a Pause...">Feeling a bit overwhelmed... I need a break...</p>
         </div>
         <div class="button-container">
             <img src="images/image11.png" alt="" class="button-image">
             <button class="nipple" data-value="11">11</button>
-            <p>Almost there... just a bit more to go...</p>
+            <p data-ischgl="Fast da... no a Stamperl bis zur Hütt'n...">Almost there... just a bit more to go...</p>
         </div>
         <div class="button-container">
             <img src="images/image12.png" alt="" class="button-image">
             <button class="nipple" data-value="12">12</button>
-            <p>Finally some rest... I can't believe I made it!</p>
+            <p data-ischgl="Endlich Liegestuhl... i hab's gschafft!">Finally some rest... I can't believe I made it!</p>
         </div>
         <div class="button-container">
             <img src="images/image13.png" alt="" class="button-image">
             <button class="nipple" data-value="13">13</button>
-            <p>Reflecting on the journey... what a ride!</p>
+            <p data-ischgl="Piste, Party, Pistenbully... was für a Tag!">Reflecting on the journey... what a ride!</p>
         </div>
         <div class="button-container">
             <img src="images/girl.png" alt="" class="button-image">
             <button class="nipple" data-value="14">14</button>
-            <p>Dreaming of distant places... where the heart feels at home.</p>
+            <p data-ischgl="Träum vom Skilehrer... da Toni...">Dreaming of distant places... where the heart feels at home.</p>
         </div>
         <div class="button-container">
             <img src="images/goat.png" alt="" class="button-image">
             <button class="nipple" data-value="15">15</button>
-            <p>Standing tall, climbing higher... nothing can stop me!</p>
+            <p data-ischgl="Rauf auf'n Tisch... nix hält mi auf!">Standing tall, climbing higher... nothing can stop me!</p>
         </div>
         <div class="button-container">
             <img src="images/lipstick.png" alt="" class="button-image">
             <button class="nipple" data-value="16">16</button>
-            <p>A little glamour... because life deserves some sparkle!</p>
+            <p data-ischgl="Lippenstift nachziehen... Après-Ski is a Laufsteg!">A little glamour... because life deserves some sparkle!</p>
         </div>
         <div class="button-container">
             <img src="images/boar.png" alt="" class="button-image">
             <button class="nipple" data-value="17">17</button>
-            <p>Charging ahead, fearless and strong... let’s do this!</p>
+            <p data-ischgl="Schuss obi... ohne Bremsen!">Charging ahead, fearless and strong... let’s do this!</p>
         </div>
         <div class="button-container">
             <img src="images/massage.png" alt="" class="button-image">
             <button class="nipple" data-value="18">18</button>
-            <p>Relax, unwind... let the tension melt away.</p>
+            <p data-ischgl="Ab in die Sauna... alles ganz locker...">Relax, unwind... let the tension melt away.</p>
         </div>
         <div class="button-container">
             <img src="images/dragon_face.png" alt="" class="button-image">
             <button class="nipple" data-value="19">19</button>
-            <p>Mmm... like the breeze through a bamboo forest at dawn...</p>
+            <p data-ischgl="Mmm... wie Pulverschnee in da Früh...">Mmm... like the breeze through a bamboo forest at dawn...</p>
         </div>
         <div class="button-container">
             <img src="images/man_climbing.png" alt="" class="button-image">
             <button class="nipple" data-value="20">20</button>
-            <p>Ouh... I love climbing that hill</p>
+            <p data-ischgl="Ouh... i lieb den Schlepplift">Ouh... I love climbing that hill</p>
         </div>
         <div class="button-container">
             <img src="images/right-facing_fist.png" alt="" class="button-image">
             <button class="nipple" data-value="21">21</button>
-            <p>Awh... not sure if I like that or not</p>
+            <p data-ischgl="Awh... no a Zirbn? Weiß ned recht...">Awh... not sure if I like that or not</p>
         </div>
         <div class="button-container">
             <img src="images/bee.png" alt="" class="button-image">
             <button class="nipple" data-value="22">22</button>
-            <p>Ouch... you stingy thing!</p>
+            <p data-ischgl="Autsch... 14 Euro fürs Bier!">Ouch... you stingy thing!</p>
         </div>
         <div class="button-container">
             <img src="images/helmet.png" alt="" class="button-image">
             <button class="nipple" data-value="23">23</button>
-            <p>Uhh... that's a tough one</p>
+            <p data-ischgl="Uhh... schwarze Piste, harter Brocken">Uhh... that's a tough one</p>
         </div>
     </div>
 </div>
-<div class="ticker" aria-hidden="true"><span>+++ Press a nipple +++ Lines are open 24/7 +++ Only $1.99 per moan +++</span></div>
+<div class="ticker" aria-hidden="true"
+     data-hotline="+++ Press a nipple +++ Lines are open 24/7 +++ Only $1.99 per moan +++"
+     data-ischgl="+++ Après-Ski ab 15 Uhr +++ Jagatee-Happy-Hour +++ Tanzen auf'm Tisch erlaubt +++ Letzte Gondel 16:30 +++ Drück an Nippel +++"><span>+++ Press a nipple +++ Lines are open 24/7 +++ Only $1.99 per moan +++</span></div>
 <script src="script.js"></script>
+<script src="edition.js"></script>
 <script src="hotline.js"></script>
 </body>
 </html>
