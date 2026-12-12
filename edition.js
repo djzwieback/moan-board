@@ -6,7 +6,8 @@
     const captions = document.querySelectorAll('.button-container p[data-ischgl]');
     const ticker = document.querySelector('.ticker');
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    const colors = { hotline: '#0b0614', ischgl: '#2a1810' };
+    const toggle = document.querySelector('.edition-toggle');
+    const colors = { hotline: '#0b0614', ischgl: '#1b2440' };
 
     captions.forEach((p) => { p.dataset.hotline = p.textContent.trim(); });
 
@@ -18,11 +19,12 @@
             ticker.querySelector('span').textContent = ticker.dataset.idle;
         }
         themeColor.content = colors[edition];
+        toggle.setAttribute('aria-checked', String(edition === 'ischgl'));
     };
 
     apply(root.dataset.theme === 'hotline' ? 'hotline' : 'ischgl');
 
-    document.querySelector('.edition-toggle').addEventListener('click', () => {
+    toggle.addEventListener('click', () => {
         const next = root.dataset.theme === 'ischgl' ? 'hotline' : 'ischgl';
         apply(next);
         try { localStorage.setItem('edition', next); } catch (e) { /* private mode: just don't remember */ }

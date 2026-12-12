@@ -237,43 +237,55 @@ html:not([data-theme="ischgl"]) .only-ischgl {
     display: none;
 }
 
+/* Edition switch: small segmented pill in the top-right corner */
 .edition-toggle {
     position: fixed;
-    top: 12px;
-    right: 12px;
+    top: 10px;
+    right: 10px;
     z-index: 60;
-    padding: 8px 14px 6px;
-    border: 2px solid var(--cyan);
+    display: flex;
+    padding: 3px;
+    border: 1px solid #36e7ff66;
     border-radius: 999px;
-    background: #0b0614cc;
-    color: var(--cyan);
-    font: inherit;
-    font-size: 20px;
-    line-height: 1;
+    background: #0b0614d9;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    font-family: "Chakra Petch", system-ui, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
     cursor: pointer;
-    box-shadow: 0 0 14px #36e7ff55;
-    transition: transform .12s, filter .2s;
     -webkit-tap-highlight-color: transparent;
 }
 
-.edition-toggle:hover {
-    filter: brightness(1.2);
+.edition-toggle .seg {
+    padding: 6px 11px;
+    border-radius: 999px;
+    color: #e6d8f599;
+    transition: background-color .2s, color .2s, box-shadow .2s;
 }
 
-.edition-toggle:active {
-    transform: translateY(2px);
+.edition-toggle .seg-hotline {
+    background: var(--cyan);
+    color: #0b0614;
+    box-shadow: 0 0 12px #36e7ff88;
+}
+
+.edition-toggle:hover .seg:not(.seg-hotline) {
+    color: #fff;
 }
 
 .edition-toggle:focus-visible {
-    outline: 3px solid var(--yellow);
+    outline: 2px solid var(--yellow);
     outline-offset: 3px;
 }
 
-/* ---------- Sonderedition Ischgl: Hüttengaudi ---------- */
+/* ================== Sonderedition Ischgl: Après-Ski ================== */
 
 html[data-theme="ischgl"] {
-    --wood: #2a1810;
-    --wood-dark: #160c07;
+    --wood: #3b2416;
+    --wood-dark: #1c100a;
     --red: #d3172e;
     --red-deep: #8e0c1d;
     --red-floor: #4d0610;
@@ -281,16 +293,16 @@ html[data-theme="ischgl"] {
     --beer: #f4b623;
     --beer-deep: #b8720a;
     --chalk: #f3ead9;
+    --slate: #23282a;
     --text: var(--chalk);
 }
 
 html[data-theme="ischgl"] body {
     font-family: "Caveat", "Comic Sans MS", cursive;
     background:
-        radial-gradient(ellipse at 50% -5%, #ffb54a40 0%, transparent 55%),
-        repeating-linear-gradient(180deg, #0000 0 118px, #00000059 118px 122px),
-        repeating-linear-gradient(90deg, #ffffff05 0 3px, #0000 3px 17px),
-        linear-gradient(180deg, #3d2316 0%, var(--wood) 45%, var(--wood-dark) 100%);
+        repeating-linear-gradient(180deg, #0000 0 118px, #00000066 118px 122px),
+        repeating-linear-gradient(90deg, #ffffff06 0 3px, #0000 3px 17px),
+        linear-gradient(180deg, var(--wood) 0%, var(--wood-dark) 100%);
     background-attachment: fixed;
 }
 
@@ -301,7 +313,7 @@ html[data-theme="ischgl"] body::before {
         radial-gradient(circle, #fff9 0 1.2px, #0000 1.8px) 40px 70px / 90px 110px,
         radial-gradient(circle, #fff6 0 2.4px, #0000 3px) 70px 20px / 200px 230px;
     animation: snow 14s linear infinite;
-    opacity: .7;
+    opacity: .6;
 }
 
 @keyframes snow {
@@ -314,42 +326,98 @@ html[data-theme="ischgl"] ::selection {
     background: var(--red);
 }
 
+/* --- Header: dusk over the Silvretta, seen from the hut --- */
 html[data-theme="ischgl"] .studio {
-    padding-top: clamp(48px, 7vw, 64px);
+    position: relative;
+    padding: clamp(70px, 9vw, 96px) 16px clamp(96px, 12vw, 140px);
+    background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'%3E%3Cpath d='M0 220V120l90-40 70 30 110-80 90 60 80-40 120 90 130-110 90 70 100-50 110 80 110-40 100 30v100z' fill='%23485a80'/%3E%3Cpath d='M0 220V170l140-70 90 50 140-100 100 80 90-30 120 70 150-120 100 90 110-40 160 90v100z' fill='%232b3554'/%3E%3Cpath d='M370 50l-28 26 14-4 14 12 12-10 16 6zM900 30l-34 30 16-4 18 14 14-12 20 6zM650 80l-22 20 12-3 10 9 10-8 12 4z' fill='%23eef2f8'/%3E%3Cpath d='M0 220v-20c200-30 400 10 600-5s400-25 600 0v25z' fill='%23f4f6fa'/%3E%3C/svg%3E") bottom / 100% clamp(90px, 14vw, 170px) no-repeat,
+        radial-gradient(ellipse at 50% 120%, #ff8a5c99 0%, #0000 60%),
+        linear-gradient(180deg, #121a33 0%, #2a3560 55%, #7a5a7a 100%);
+    border-bottom: 14px solid #5a3820;
+    box-shadow: 0 6px 0 #2a170c, 0 18px 30px #0009;
+    overflow: hidden;
+}
+
+/* String lights along the top */
+html[data-theme="ischgl"] .lights {
+    position: absolute;
+    top: 0;
+    left: -2%;
+    right: -2%;
+    display: flex;
+}
+
+html[data-theme="ischgl"] .lights span {
+    flex: 1;
+    height: 22px;
+    position: relative;
+    border-bottom: 2px solid #111;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+    --c: #ffcf4a;
+}
+
+html[data-theme="ischgl"] .lights span:nth-child(4n+2) { --c: #ff4d5e; }
+html[data-theme="ischgl"] .lights span:nth-child(4n+3) { --c: #5ce08a; }
+html[data-theme="ischgl"] .lights span:nth-child(4n+4) { --c: #5cb8ff; }
+
+html[data-theme="ischgl"] .lights span::after {
+    content: "";
+    position: absolute;
+    left: calc(50% - 5px);
+    bottom: -13px;
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--c);
+    box-shadow: 0 0 10px var(--c), 0 0 22px var(--c);
+}
+
+html[data-theme="ischgl"] body.live .lights span::after {
+    animation: party .5s steps(2) infinite;
+}
+
+html[data-theme="ischgl"] body.live .lights span:nth-child(odd)::after {
+    animation-delay: -.25s;
+}
+
+@keyframes party {
+    50% { opacity: .2; box-shadow: none; }
 }
 
 html[data-theme="ischgl"] .logo {
+    position: relative;
     font-family: "Alfa Slab One", Georgia, serif;
-    font-size: clamp(40px, 9vw, 92px);
+    font-size: clamp(40px, 9vw, 96px);
     color: var(--snow);
     letter-spacing: .02em;
-    text-shadow: 0 3px 0 var(--red-deep), 0 6px 0 #3a0a0f, 0 10px 24px #000a, 0 0 40px #ffb54a44;
+    text-shadow: 0 3px 0 var(--red-deep), 0 6px 0 #3a0a0f, 0 10px 24px #000a, 0 0 50px #ffb54a55;
 }
 
 /* Rot-weiß-rot banner */
 html[data-theme="ischgl"] .edition {
+    position: relative;
     font-family: "Alfa Slab One", Georgia, serif;
-    font-size: clamp(16px, 2.6vw, 22px);
+    font-size: clamp(15px, 2.4vw, 21px);
     letter-spacing: .12em;
     text-transform: uppercase;
     color: var(--red-deep);
     padding: 10px 22px 8px;
-    margin-top: -4px;
     background: linear-gradient(180deg, var(--red) 0 22%, var(--snow) 22% 78%, var(--red) 78%);
     transform: rotate(-2deg);
     box-shadow: 0 6px 18px #0008;
-    width: max-content;
-    max-width: 92%;
 }
 
+/* PROST! sign lights up like a tap when a sound plays */
 html[data-theme="ischgl"] .air {
+    position: relative;
     font-family: "Alfa Slab One", Georgia, serif;
-    font-size: 22px;
-    padding: 8px 16px 6px;
-    border: 2px solid #6b4a2e;
+    font-size: 21px;
+    padding: 9px 16px 7px;
+    border: 2px solid #ffffff33;
     border-radius: 6px;
-    color: #9c7b5c;
-    background: #1d110a;
+    color: #ffffff66;
+    background: #0d1226aa;
 }
 
 html[data-theme="ischgl"] body.live .air {
@@ -360,34 +428,91 @@ html[data-theme="ischgl"] body.live .air {
 }
 
 html[data-theme="ischgl"] .call {
+    position: relative;
     font-size: 30px;
     color: var(--beer);
+    text-shadow: 0 2px 6px #000a;
     animation-duration: 1.4s;
 }
 
+/* --- Board: rot-weiß karierte Hüttentischdecke --- */
+html[data-theme="ischgl"] #main-content {
+    padding-top: 40px;
+}
+
+html[data-theme="ischgl"] .board {
+    max-width: 1060px;
+    padding: clamp(24px, 4vw, 44px) clamp(12px, 3vw, 36px);
+    border-radius: 14px;
+    background:
+        linear-gradient(90deg, #c8102e80 50%, #0000 50%) 0 0 / 56px 56px,
+        linear-gradient(0deg, #c8102e80 50%, #0000 50%) 0 0 / 56px 56px,
+        #f6f0e6;
+    box-shadow: 0 0 0 10px #4a2c18, 0 0 0 12px #2a170c, 0 30px 60px #000c;
+}
+
+/* Each button sits on a beer mat */
+html[data-theme="ischgl"] .button-container {
+    position: relative;
+    padding: 16px 8px 0;
+}
+
+html[data-theme="ischgl"] .button-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 156px;
+    height: 156px;
+    translate: -50% 0;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #0000 0 64%, var(--red) 64.5% 68%, #0000 68.5%),
+        radial-gradient(circle at 35% 30%, #fffdf7, #efe3cb);
+    box-shadow: 0 3px 0 #d8c8a8, 0 8px 16px #0005;
+    rotate: -6deg;
+}
+
+html[data-theme="ischgl"] .button-container:nth-child(even)::before {
+    rotate: 9deg;
+}
+
 html[data-theme="ischgl"] .button-image {
-    filter: drop-shadow(0 0 12px #ffb54a44) drop-shadow(0 4px 4px #0006);
+    display: none;
+}
+
+html[data-theme="ischgl"] .hut-icon {
+    position: relative;
+    font-size: 30px;
+    line-height: 1;
+    height: 30px;
+    margin: 0 0 4px;
+    filter: drop-shadow(0 2px 2px #0004);
 }
 
 /* Red Gaudi buttons with a snow cap; they fill up like a beer while playing */
 html[data-theme="ischgl"] .nipple {
+    position: relative;
+    width: 88px;
+    height: 88px;
     font-family: "Alfa Slab One", Georgia, serif;
+    font-size: 32px;
     font-weight: 400;
     text-shadow: 0 2px 0 #0007;
     background-image: radial-gradient(circle at 35% 28%, #fff 0 8%, #ff6b78 22%, var(--red) 45%, var(--red-deep) 100%);
-    box-shadow: 0 7px 0 var(--red-floor), 0 12px 26px #0009, inset 0 -6px 12px #0005, inset 0 0 0 4px #fbf8f233;
+    box-shadow: 0 6px 0 var(--red-floor), 0 10px 18px #0006, inset 0 -6px 12px #0005;
 }
 
 html[data-theme="ischgl"] .nipple:hover {
-    box-shadow: 0 7px 0 var(--red-floor), 0 12px 34px #ff6b7866, inset 0 -6px 12px #0005, inset 0 0 0 4px #fbf8f255;
+    box-shadow: 0 6px 0 var(--red-floor), 0 10px 26px #d3172e88, inset 0 -6px 12px #0005;
 }
 
 html[data-theme="ischgl"] .nipple:active {
-    box-shadow: 0 1px 0 var(--red-floor), 0 4px 12px #0008, inset 0 -6px 12px #0005;
+    box-shadow: 0 1px 0 var(--red-floor), 0 4px 10px #0006, inset 0 -6px 12px #0005;
 }
 
 html[data-theme="ischgl"] .nipple:focus-visible {
-    outline-color: var(--snow);
+    outline-color: var(--beer-deep);
 }
 
 html[data-theme="ischgl"] .nipple.on {
@@ -396,42 +521,89 @@ html[data-theme="ischgl"] .nipple.on {
     background-image:
         radial-gradient(ellipse 60% 26% at 50% 14%, #fffaf0 0 70%, #0000 72%),
         linear-gradient(180deg, #fff4d6 0 22%, #ffd35c 26%, var(--beer) 55%, var(--beer-deep) 100%);
-    box-shadow: 0 1px 0 #5a3500, 0 0 44px #f4b623cc, inset 0 -6px 12px #0003;
+    box-shadow: 0 1px 0 #5a3500, 0 0 40px #f4b623, inset 0 -6px 12px #0003;
 }
 
+/* Captions on little chalkboards */
 html[data-theme="ischgl"] .button-container p {
-    font-size: 23px;
+    position: relative;
+    margin-top: 26px;
+    max-width: 19ch;
+    padding: 8px 10px 9px;
+    font-size: 21px;
     line-height: 1.05;
     color: var(--chalk);
-    text-shadow: 0 1px 0 #0008;
+    background: radial-gradient(ellipse at 30% 20%, #ffffff0d, #0000 70%), var(--slate);
+    border: 5px solid #8a5a32;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #0006, 0 6px 12px #0007;
 }
 
 html[data-theme="ischgl"] .button-container:has(.nipple.on) p {
     color: var(--beer);
 }
 
+/* --- Ticker: gondola station display --- */
 html[data-theme="ischgl"] .ticker {
     font-family: "Alfa Slab One", Georgia, serif;
-    font-size: 24px;
+    font-size: 22px;
     color: var(--snow);
-    background: var(--red);
+    background:
+        repeating-linear-gradient(90deg, #0000 0 26px, #ffffff10 26px 28px),
+        var(--red);
     border-top: 4px solid var(--snow);
     box-shadow: 0 -8px 30px #0009, inset 0 -4px 0 var(--red-deep);
     padding-top: 12px;
 }
 
+/* --- Switch, Ischgl colours --- */
 html[data-theme="ischgl"] .edition-toggle {
-    border-color: var(--snow);
+    border-color: #ffffff55;
+    background: #121a33cc;
+}
+
+html[data-theme="ischgl"] .edition-toggle .seg {
+    color: #fbf8f2aa;
+}
+
+html[data-theme="ischgl"] .edition-toggle .seg-hotline {
+    background: none;
+    box-shadow: none;
+}
+
+html[data-theme="ischgl"] .edition-toggle .seg-ischgl {
     background: var(--red);
     color: var(--snow);
-    font-family: "Alfa Slab One", Georgia, serif;
-    font-size: 15px;
-    padding: 9px 14px 8px;
-    box-shadow: 0 4px 0 var(--red-floor), 0 8px 18px #0008;
+    box-shadow: 0 0 0 1px #ffffff55;
+}
+
+html[data-theme="ischgl"] .edition-toggle:hover .seg-hotline {
+    color: #fff;
+}
+
+@media screen and (max-width: 600px) {
+    html[data-theme="ischgl"] .button-container::before {
+        width: 132px;
+        height: 132px;
+    }
+    html[data-theme="ischgl"] .nipple {
+        width: 76px;
+        height: 76px;
+        font-size: 28px;
+    }
+    html[data-theme="ischgl"] .hut-icon {
+        font-size: 24px;
+        height: 24px;
+    }
+    html[data-theme="ischgl"] .button-container p {
+        margin-top: 20px;
+        font-size: 19px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html[data-theme="ischgl"] body::before {
+    html[data-theme="ischgl"] body::before,
+    html[data-theme="ischgl"] body.live .lights span::after {
         animation: none;
     }
 }
